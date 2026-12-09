@@ -574,19 +574,24 @@ test('links page dialogs keep their open, reset, and selection behavior', async 
     page.getByText(messages.en.selectedCount.replace('{count}', '1'))
   ).toBeVisible();
 
-  await page.getByRole('button', { name: messages.en.disable, exact: true }).first().click();
+  await page.getByRole('button', { name: messages.en.bulkStatusActions, exact: true }).click();
+  await page.getByRole('menuitem', { name: messages.en.disable, exact: true }).click();
   const bulkConfirm = page.getByRole('dialog', { name: messages.en.disableLinks });
   await expect(bulkConfirm).toBeVisible();
   await bulkConfirm.getByRole('button', { name: messages.en.cancel }).click();
   await expect(bulkConfirm).toBeHidden();
 
-  const tagsButton = page.getByRole('button', { name: messages.en.tags, exact: true });
-  await tagsButton.click();
+  const openOrganizeItem = async (name: string) => {
+    await page.getByRole('button', { name: messages.en.bulkOrganizeActions, exact: true }).click();
+    await page.getByRole('menuitem', { name, exact: true }).click();
+  };
+
+  await openOrganizeItem(messages.en.tags);
   const tagDialog = page.getByRole('dialog', { name: messages.en.bulkEditTags });
   const tagInput = tagDialog.getByLabel(messages.en.tags, { exact: true });
   await tagInput.fill('draft');
   await page.keyboard.press('Escape');
-  await tagsButton.click();
+  await openOrganizeItem(messages.en.tags);
   await expect(tagInput).toHaveValue('');
   await expect(tagDialog.getByLabel(messages.en.mode)).toHaveValue('add');
   await tagInput.fill('campaign, docs');
@@ -604,12 +609,11 @@ test('links page dialogs keep their open, reset, and selection behavior', async 
   await expect(page.getByText(messages.en.selectedCount.replace('{count}', '1'))).toBeHidden();
 
   await page.getByLabel(messages.en.selectLinkAria.replace('{slug}', link.slug)).check();
-  const replaceButton = page.getByRole('button', { name: messages.en.replaceUrls });
-  await replaceButton.click();
+  await openOrganizeItem(messages.en.replaceUrls);
   const replaceDialog = page.getByRole('dialog', { name: messages.en.replaceUrls });
   await replaceDialog.getByLabel(messages.en.findText).fill('example.com');
   await page.keyboard.press('Escape');
-  await replaceButton.click();
+  await openOrganizeItem(messages.en.replaceUrls);
   await expect(replaceDialog.getByLabel(messages.en.findText)).toHaveValue('example.com');
   await replaceDialog.getByRole('button', { name: messages.en.previewChanges }).click();
   await expect(replaceDialog.getByText('https://example.org/docs')).toBeVisible();
@@ -719,7 +723,7 @@ test('theme preference switches color tokens and persists across reloads', async
   const root = page.locator('html');
   await expect(root).toHaveAttribute('data-theme', 'dark');
   await expect(root).toHaveAttribute('data-theme-preference', 'dark');
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(2, 6, 23)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'oklch(0.129 0.042 264.695)');
 
   const themePanel = page
     .getByRole('heading', { name: messages.en.theme })
@@ -728,9 +732,9 @@ test('theme preference switches color tokens and persists across reloads', async
 
   await expect(root).toHaveAttribute('data-theme', 'light');
   await expect(root).toHaveAttribute('data-theme-preference', 'light');
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(248, 250, 252)');
-  await expect(page.locator('body')).toHaveCSS('color', 'rgb(15, 23, 42)');
-  await expect(page.getByRole('link', { name: 'GitHub' })).toHaveCSS('color', 'rgb(67, 56, 202)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'oklch(0.984 0.003 247.858)');
+  await expect(page.locator('body')).toHaveCSS('color', 'oklch(0.208 0.042 265.755)');
+  await expect(page.getByRole('link', { name: 'GitHub' })).toHaveCSS('color', 'oklch(0.457 0.24 277.023)');
   await expectNoSeriousAccessibilityViolations(page);
   await expect
     .poll(() => page.evaluate(() => window.localStorage.getItem('linketry_theme')))
