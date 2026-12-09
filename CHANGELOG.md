@@ -7,6 +7,25 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [0.36.0] - 2026-12-09
+
+### Security
+
+- Upgraded Worker `hono` from `4.13.14` to `4.13.24`, clearing the production `npm audit --omit=dev` advisory (`GHSA-4m76-xfj5-7975`, `GHSA-h7mg-cq63-vhpq`, `GHSA-46wx-v44x-9hh2`, `GHSA-4h7h-rv7c-7m2v`, `GHSA-3gg2-335m-rxc6`).
+- Excluded password-protected links (`password_hash IS NULL`) from `getPopularLinksForWarmup` so password links can never be cached into KV.
+
+### Changed
+
+- Redesigned Linketry brand favicons (`favicon.svg` / `favicon-light.svg` across Admin and project site) to a crisp two-tone Operator Indigo + Slate interlocking link mark; removed outer glow shadows on `BrandMark` containers.
+- Upgraded Admin UI icon consistency (`strokeWidth={1.75}`) and enlarged mobile touch targets (`36×36px`) on link action controls while keeping desktop layouts compact.
+- Redesigned Admin Overview KPI cards into a compact `2+1` mobile grid with `tabular-nums` alignment and direct links to `/links` and `/analytics`.
+- Collapsed empty UTM cards on Link Analytics into a single concise empty state when no UTM dimensions have data, and added bottom scroll padding to the Sidebar nav at 900px viewport height.
+- Updated in-range dependencies: `tailwindcss` / `@tailwindcss/vite` `4.3.5`, `vite` `6.4.6`, `react-router-dom` `7.18.7`, `lucide-react` `0.577.0`, `@playwright/test` `1.65.2`, `@axe-core/playwright` `4.14.1`, and `prettier` `3.10.2`.
+
+### Fixed
+
+- Re-aligned Admin Playwright smoke assertions in `i18n-smoke.spec.ts` and `links-layout.spec.ts` with the v0.35.0 OKLCH theme tokens and v0.35.2 grouped bulk-action menus / auto-expanded URL filters.
+
 ## [0.35.4] - 2026-11-20
 
 ### Documentation

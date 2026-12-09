@@ -7,6 +7,16 @@ One item in "In Progress" at a time whenever possible.
 
 ---
 
+## ✅ Completed — Brand icons, dashboard polish & security updates (v0.36.0)
+
+- [x] Upgrade `hono` `4.13.14 → 4.13.24` (`npm audit --omit=dev` 0) and in-range compatible dependencies (`tailwindcss` 4.3.5, `vite` 6.4.6, `react-router-dom` 7.18.7, `lucide-react` 0.577.0, `@playwright/test` 1.65.2, `@axe-core/playwright` 4.14.1, `prettier` 3.10.2)
+- [x] Redesign dark/light brand favicons across Admin and site; remove `BrandMark` outer glow; improve mobile icon touch targets
+- [x] Optimize Overview KPI cards (`2+1` mobile grid, clickable navigation, `tabular-nums`), collapse empty UTM cards on Link Analytics, add Sidebar bottom nav padding
+- [x] Fix 3 drifted Playwright smoke assertions from v0.35.0/v0.35.2 and exclude password links from `getPopularLinksForWarmup`
+- [x] Synchronize v0.36.0 release metadata and verify full 3-track local CI mirror
+
+---
+
 ## ✅ Completed — Developer documentation consolidation (v0.35.4)
 
 - [x] Doc map + delete duplicate/stale guides; merge deploy / Shlink / gap audits

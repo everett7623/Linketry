@@ -2,11 +2,18 @@
 
 Quick reference for what is done, what is in progress, and what is not started.
 
-Last updated: 2026-11-20
+Last updated: 2026-12-09
 
 Day-to-day: use the **Overall Status** table and the newest release section below. Older sections are a publish journal. Doc map: `docs/README.md`.
 
 ---
+
+## Brand icons, dashboard polish, and security dependency updates — v0.36.0
+
+- Upgraded Worker `hono` `4.13.14 → 4.13.24` (`npm audit --omit=dev` back to 0) plus in-range Admin/Site/dev updates (`tailwindcss` 4.3.5, `vite` 6.4.6, `react-router-dom` 7.18.7, `lucide-react` 0.577.0, `@playwright/test` 1.65.2, `@axe-core/playwright` 4.14.1, `prettier` 3.10.2); Wrangler stays on `4.151.1` with the `undici 7.30.1` override (H7).
+- Redesigned dark/light `favicon.svg` across Admin and project site; removed `BrandMark` outer glow shadows; enlarged mobile action icon touch targets; compact `2+1` clickable KPI cards with `tabular-nums` on Overview; collapsed empty UTM cards on Link Analytics; added bottom padding to Sidebar nav.
+- Fixed 3 drifted Admin Playwright smoke assertions from v0.35.0/v0.35.2 and added `password_hash IS NULL` guard to `getPopularLinksForWarmup`.
+- Full local 3-track CI mirror passed: deployment 92, Demo API 6, site 10, Worker 191, Admin unit 74, Admin smoke 45, Prod/Demo builds 3×2, Quick Deploy + Wrangler dry-run (491.00 KiB / gzip 112.92 KiB).
 
 ## Developer documentation consolidation — v0.35.4
 
@@ -196,7 +203,7 @@ Day-to-day: use the **Overall Status** table and the newest release section belo
 | Deployment                 | ✅ 0.35.4 live | Production `44756087913`, Demo `44756060838`, site `44756119755` |
 | End-to-end test            | ✅ 0.34.0 live | Health/version on all tracks, production 401/404 (OpenAPI and docs included), `/health` preflight 204, sign-in 400/401 without a bearer header, Demo `qr-style` read 200 and write 403, Tailwind CSS 4.3.3 stylesheet on all three Admin hosts verified |
 | Known issues               | 🟡 Tracked            | Hardening items closed in 0.31.0/0.31.1/0.31.4/0.31.5; Pre-1.0 external evidence gates remain in `docs/KNOWN_ISSUES.md` / `docs/AT_AUDIT_CHECKLIST.md`; H4 narrowed and H5 recorded in 0.33.0; H6 fixed in 0.33.1; H5 fixed in 0.33.2; H3 resolved and H7 recorded in 0.34.0 |
-| Current version            | ✅ 0.35.4 | Source, production, Demo and site version parity; GitHub Release v0.35.4 is Latest |
+| Current version            | ✅ 0.36.0 | Source at 0.36.0 (PR ready); production, Demo and site currently live on 0.35.4 |
 | Repository update target   | ✅ 0.35.4 | Production `44756087913` / Demo `44756060838` / site `44756119755` on `6ea298d` |
 | Next planned work          | 🟡 Pre-1.0 validation | Fresh-account rehearsal evidence, remote-D1 scale evidence, screen-reader AT pass, Demo optional R2; post-v0.33.0 items (Wrangler upgrade blocked by H7, audit P3, Releases, release checklist, D1 timeout and fallback visit queueing H4, Worker module size, production `LINKETRY_IP_HASH_SECRET`) in `TASKS.md` Next |
 | Shlink migration readiness | ✅ Complete           | Shlink imports preserve original short domains from `shortUrl`; stored links can then be migrated from a legacy domain such as `s.y8o.de` to a new domain                                           |

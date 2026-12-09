@@ -2,8 +2,8 @@
 
 Day-to-day index for contributors and agents. Version authority: root `package.json` and `PROGRESS.md`. Safety rules: root [`AGENTS.md`](../AGENTS.md).
 
-**Last updated**: 2026-11-20  
-**Current version**: v0.35.4
+**Last updated**: 2026-12-09  
+**Current version**: v0.36.0
 
 Local-only notes (not on GitHub): `.codex/`, `docs/archive/`, Admin `PRODUCT.md` / `DESIGN.md` / `.impeccable/`.
 
