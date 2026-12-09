@@ -317,41 +317,29 @@ export function LinkAnalytics() {
             value: item.clicks,
           }))}
         />
-        <BarList
-          title={t('utmSources')}
-          items={(summary?.topUtmSources ?? []).map((item) => ({
-            label: item.value,
-            value: item.clicks,
-          }))}
-        />
-        <BarList
-          title={t('utmMediums')}
-          items={(summary?.topUtmMediums ?? []).map((item) => ({
-            label: item.value,
-            value: item.clicks,
-          }))}
-        />
-        <BarList
-          title={t('utmCampaigns')}
-          items={(summary?.topUtmCampaigns ?? []).map((item) => ({
-            label: item.value,
-            value: item.clicks,
-          }))}
-        />
-        <BarList
-          title={t('utmTerms')}
-          items={(summary?.topUtmTerms ?? []).map((item) => ({
-            label: item.value,
-            value: item.clicks,
-          }))}
-        />
-        <BarList
-          title={t('utmContents')}
-          items={(summary?.topUtmContents ?? []).map((item) => ({
-            label: item.value,
-            value: item.clicks,
-          }))}
-        />
+        {(() => {
+          const utmSections = [
+            { title: t('utmSources'), items: summary?.topUtmSources ?? [] },
+            { title: t('utmMediums'), items: summary?.topUtmMediums ?? [] },
+            { title: t('utmCampaigns'), items: summary?.topUtmCampaigns ?? [] },
+            { title: t('utmTerms'), items: summary?.topUtmTerms ?? [] },
+            { title: t('utmContents'), items: summary?.topUtmContents ?? [] },
+          ];
+          const populated = utmSections.filter((section) => section.items.length > 0);
+          if (populated.length === 0) {
+            return <BarList title={t('utmCampaigns')} items={[]} />;
+          }
+          return populated.map((section) => (
+            <BarList
+              key={section.title}
+              title={section.title}
+              items={section.items.map((item) => ({
+                label: item.value,
+                value: item.clicks,
+              }))}
+            />
+          ));
+        })()}
       </div>
 
       <RecentVisits visits={summary?.recentVisits ?? []} />

@@ -132,6 +132,8 @@ test('link analytics draws daily bars in proportion to clicks and passes axe in 
   expect(ten).toBeGreaterThan(empty);
   expect(forty).toBeGreaterThan(ten * 3);
 
+  await expect(page.getByRole('heading', { name: messages.en.utmCampaigns, exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: messages.en.utmSources, exact: true })).toHaveCount(0);
   await expectNoSeriousAccessibilityViolations(page);
 });
 
@@ -159,5 +161,7 @@ test('light theme overview status badges meet contrast requirements', async ({ p
     timeout: 15_000,
   });
   await expect(page.getByText(messages.en.activeStatus).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: new RegExp(messages.en.totalLinks) })).toHaveAttribute('href', '/links');
+  await expect(page.getByRole('link', { name: new RegExp(messages.en.totalClicks) })).toHaveAttribute('href', '/analytics');
   await expectNoSeriousAccessibilityViolations(page);
 });
