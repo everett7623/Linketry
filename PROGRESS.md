@@ -14,6 +14,7 @@ Day-to-day: use the **Overall Status** table and the newest release section belo
 - Redesigned dark/light `favicon.svg` across Admin and project site; removed `BrandMark` outer glow shadows; enlarged mobile action icon touch targets; compact `2+1` clickable KPI cards with `tabular-nums` on Overview; collapsed empty UTM cards on Link Analytics; added bottom padding to Sidebar nav.
 - Fixed 3 drifted Admin Playwright smoke assertions from v0.35.0/v0.35.2 and added `password_hash IS NULL` guard to `getPopularLinksForWarmup`.
 - Full local 3-track CI mirror passed: deployment 92, Demo API 6, site 10, Worker 191, Admin unit 74, Admin smoke 45, Prod/Demo builds 3×2, Quick Deploy + Wrangler dry-run (491.00 KiB / gzip 112.92 KiB).
+- Deployed `2f70dc2`: production `48243852099`, Demo `48243156858`, site `48244409918`. Live `go.uukk.de`, `admin.uukk.de`, `demoapi.linketry.com`, `demo.linketry.com`, and `linketry.com` all report `0.36.0`. [Release v0.36.0](https://github.com/everett7623/Linketry/releases/tag/v0.36.0).
 
 ## Developer documentation consolidation — v0.35.4
 
@@ -197,14 +198,14 @@ Day-to-day: use the **Overall Status** table and the newest release section belo
 
 | Layer                      | Status                | Notes                                                                                                                                                                                               |
 | -------------------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Worker backend             | ✅ 0.35.4 live | Production/Demo deployed on `6ea298d` |
-| Admin frontend             | ✅ 0.35.4 live | Docs consolidation release |
-| Documentation              | ✅ 0.35.4 synchronized | `docs/README.md` map; internal MD gitignored |
-| Deployment                 | ✅ 0.35.4 live | Production `44756087913`, Demo `44756060838`, site `44756119755` |
-| End-to-end test            | ✅ 0.34.0 live | Health/version on all tracks, production 401/404 (OpenAPI and docs included), `/health` preflight 204, sign-in 400/401 without a bearer header, Demo `qr-style` read 200 and write 403, Tailwind CSS 4.3.3 stylesheet on all three Admin hosts verified |
+| Worker backend             | ✅ 0.36.0 live | Production/Demo deployed on `2f70dc2` (`hono@4.13.24`, `npm audit --omit=dev` 0) |
+| Admin frontend             | ✅ 0.36.0 live | Brand icons, Overview KPI polish, LinkAnalytics UTM collapse, Sidebar padding |
+| Documentation              | ✅ 0.36.0 synchronized | `docs/README.md` map; internal MD gitignored |
+| Deployment                 | ✅ 0.36.0 live | Production `48243852099`, Demo `48243156858`, site `48244409918` |
+| End-to-end test            | ✅ 0.36.0 live | All 4 tracks verified at `0.36.0`; production 401/404/preflight 204, Demo read 200/write 403 |
 | Known issues               | 🟡 Tracked            | Hardening items closed in 0.31.0/0.31.1/0.31.4/0.31.5; Pre-1.0 external evidence gates remain in `docs/KNOWN_ISSUES.md` / `docs/AT_AUDIT_CHECKLIST.md`; H4 narrowed and H5 recorded in 0.33.0; H6 fixed in 0.33.1; H5 fixed in 0.33.2; H3 resolved and H7 recorded in 0.34.0 |
-| Current version            | ✅ 0.36.0 | Source at 0.36.0 (PR ready); production, Demo and site currently live on 0.35.4 |
-| Repository update target   | ✅ 0.35.4 | Production `44756087913` / Demo `44756060838` / site `44756119755` on `6ea298d` |
+| Current version            | ✅ 0.36.0 | Source, production, Demo and site version parity; GitHub Release v0.36.0 is Latest |
+| Repository update target   | ✅ 0.36.0 | Production `48243852099` / Demo `48243156858` / site `48244409918` on `2f70dc2` |
 | Next planned work          | 🟡 Pre-1.0 validation | Fresh-account rehearsal evidence, remote-D1 scale evidence, screen-reader AT pass, Demo optional R2; post-v0.33.0 items (Wrangler upgrade blocked by H7, audit P3, Releases, release checklist, D1 timeout and fallback visit queueing H4, Worker module size, production `LINKETRY_IP_HASH_SECRET`) in `TASKS.md` Next |
 | Shlink migration readiness | ✅ Complete           | Shlink imports preserve original short domains from `shortUrl`; stored links can then be migrated from a legacy domain such as `s.y8o.de` to a new domain                                           |
 | Mainstream-tool gap audit  | ✅ Complete           | Compatibility priorities live in [PRODUCT_GAP_AUDIT.md](docs/PRODUCT_GAP_AUDIT.md) (URL semantics, mobile deep links, QR branding; redirect hot path unchanged)                         |

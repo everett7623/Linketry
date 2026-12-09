@@ -4,7 +4,7 @@ This document describes the current runtime architecture. It is derived from the
 
 **Last updated**: 2026-12-09  
 **Current version**: v0.36.0
-**Production version**: v0.35.4
+**Production version**: v0.36.0
 
 ---
 

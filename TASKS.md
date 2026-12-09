@@ -14,6 +14,7 @@ One item in "In Progress" at a time whenever possible.
 - [x] Optimize Overview KPI cards (`2+1` mobile grid, clickable navigation, `tabular-nums`), collapse empty UTM cards on Link Analytics, add Sidebar bottom nav padding
 - [x] Fix 3 drifted Playwright smoke assertions from v0.35.0/v0.35.2 and exclude password links from `getPopularLinksForWarmup`
 - [x] Synchronize v0.36.0 release metadata and verify full 3-track local CI mirror
+- [x] Merge PR #19 (`2f70dc2`); production `48243852099`, Demo `48243156858`, site `48244409918`; GitHub Release `v0.36.0` (Latest)
 
 ---
 
