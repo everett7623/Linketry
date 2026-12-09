@@ -27,7 +27,7 @@ interface LinkCardActionsProps {
 }
 
 const actionClass =
-  'rounded-md p-1.5 text-slate-500 transition-colors hover:bg-slate-800 hover:text-slate-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500';
+  'inline-flex h-9 w-9 sm:h-7 sm:w-7 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-800 hover:text-slate-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500';
 
 function IconButton({
   label,
@@ -65,7 +65,7 @@ export function LinkCardActions({
   return (
     <div className="relative flex flex-wrap items-center justify-end gap-1">
       <IconButton label={t('copy')} onClick={() => onCopy(link)}>
-        <Copy size={14} aria-hidden="true" />
+        <Copy size={15} strokeWidth={1.75} aria-hidden="true" />
       </IconButton>
       <a
         href={shortUrl}
@@ -75,10 +75,10 @@ export function LinkCardActions({
         title={t('open')}
         className={actionClass}
       >
-        <ExternalLink size={14} aria-hidden="true" />
+        <ExternalLink size={15} strokeWidth={1.75} aria-hidden="true" />
       </a>
       <IconButton label={t('qrCode')} onClick={() => onShowQr(link)}>
-        <QrCode size={14} aria-hidden="true" />
+        <QrCode size={15} strokeWidth={1.75} aria-hidden="true" />
       </IconButton>
       {isAdvanced && (
         <Link
@@ -87,7 +87,7 @@ export function LinkCardActions({
           title={t('analytics')}
           className={actionClass}
         >
-          <BarChart3 size={14} aria-hidden="true" />
+          <BarChart3 size={15} strokeWidth={1.75} aria-hidden="true" />
         </Link>
       )}
       <Link
@@ -96,30 +96,30 @@ export function LinkCardActions({
         title={t('edit')}
         className={actionClass}
       >
-        <Pencil size={14} aria-hidden="true" />
+        <Pencil size={15} strokeWidth={1.75} aria-hidden="true" />
       </Link>
       {link.status === 'active' && (
         <IconButton label={t('disable')} onClick={() => onConfirmAction('disable', link)}>
-          <PowerOff size={14} aria-hidden="true" />
+          <PowerOff size={15} strokeWidth={1.75} aria-hidden="true" />
         </IconButton>
       )}
       {link.status === 'disabled' && (
         <IconButton label={t('enable')} onClick={() => onConfirmAction('enable', link)}>
-          <Power size={14} aria-hidden="true" />
+          <Power size={15} strokeWidth={1.75} aria-hidden="true" />
         </IconButton>
       )}
       {isAdvanced &&
         (link.archived === 0 ? (
           <IconButton label={t('archive')} onClick={() => onConfirmAction('archive', link)}>
-            <Archive size={14} aria-hidden="true" />
+            <Archive size={15} strokeWidth={1.75} aria-hidden="true" />
           </IconButton>
         ) : (
           <IconButton label={t('restore')} onClick={() => onConfirmAction('restore', link)}>
-            <RotateCcw size={14} aria-hidden="true" />
+            <RotateCcw size={15} strokeWidth={1.75} aria-hidden="true" />
           </IconButton>
         ))}
       <IconButton label={t('delete')} onClick={() => onConfirmAction('delete', link)} danger>
-        <Trash2 size={14} aria-hidden="true" />
+        <Trash2 size={15} strokeWidth={1.75} aria-hidden="true" />
       </IconButton>
     </div>
   );

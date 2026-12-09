@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Link2, MousePointerClick, TrendingUp, Plus, ExternalLink, Copy } from 'lucide-react';
+import { ArrowUpRight, Copy, ExternalLink, Link2, MousePointerClick, Plus, TrendingUp } from 'lucide-react';
 import { getOverview } from '../api/links';
 import { getSettings } from '../api/settings';
 import { StatusBadge } from '../components/ui/Badge';
@@ -21,21 +21,35 @@ interface StatCardProps {
   label: string;
   value: number | string;
   icon: React.ReactNode;
-  color: string;
+  to: string;
+  className?: string;
 }
 
-function StatCard({ label, value, icon, color }: StatCardProps) {
+function StatCard({ label, value, icon, to, className = '' }: StatCardProps) {
   const { locale } = useLocale();
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
-      <div className="flex items-center justify-between mb-3">
-        <span className="text-sm text-slate-400">{label}</span>
-        <div className={`p-2 rounded-lg ${color}`}>{icon}</div>
+    <Link
+      to={to}
+      className={`group block rounded-xl border border-slate-800 bg-slate-900 p-4 sm:p-5 transition-colors hover:border-slate-700 hover:bg-slate-900/80 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500 ${className}`}
+    >
+      <div className="mb-2.5 flex items-center justify-between gap-2">
+        <span className="truncate text-xs font-medium text-slate-400 sm:text-sm">{label}</span>
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-500/10 text-brand-400">
+          {icon}
+        </div>
       </div>
-      <div className="text-2xl font-bold text-slate-100">
-        {typeof value === 'number' ? value.toLocaleString(locale) : value}
+      <div className="flex items-baseline justify-between gap-2">
+        <span className="text-xl font-bold tracking-tight tabular-nums text-slate-100 sm:text-2xl">
+          {typeof value === 'number' ? value.toLocaleString(locale) : value}
+        </span>
+        <ArrowUpRight
+          size={14}
+          strokeWidth={1.75}
+          aria-hidden="true"
+          className="shrink-0 text-slate-600 transition-colors group-hover:text-brand-400"
+        />
       </div>
-    </div>
+    </Link>
   );
 }
 
@@ -58,7 +72,7 @@ function LinkRow({ link, defaultDomain }: { link: LinkType; defaultDomain: strin
         <p className="text-xs text-slate-500 truncate mt-0.5">{link.long_url}</p>
       </div>
       <div className="text-right shrink-0">
-        <div className="text-sm font-medium text-slate-300">
+        <div className="text-sm font-medium tabular-nums text-slate-300">
           {t('clicksCount', { count: link.clicks.toLocaleString(locale) })}
         </div>
         <div className="text-xs text-slate-600">
@@ -73,9 +87,9 @@ function LinkRow({ link, defaultDomain }: { link: LinkType; defaultDomain: strin
           onClick={copy}
           aria-label={t('copyShortLinkAria', { slug: link.slug })}
           title={t('copyShortLinkAria', { slug: link.slug })}
-          className="p-1.5 rounded-lg text-slate-500 hover:text-slate-300 hover:bg-slate-800 transition-colors"
+          className="inline-flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500"
         >
-          <Copy size={14} aria-hidden="true" />
+          <Copy size={15} strokeWidth={1.75} aria-hidden="true" />
         </button>
         <a
           href={shortUrl}
@@ -83,9 +97,9 @@ function LinkRow({ link, defaultDomain }: { link: LinkType; defaultDomain: strin
           rel="noopener noreferrer"
           aria-label={t('openShortLinkAria', { slug: link.slug })}
           title={t('openShortLinkAria', { slug: link.slug })}
-          className="p-1.5 rounded-lg text-slate-500 hover:text-slate-300 hover:bg-slate-800 transition-colors"
+          className="inline-flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500"
         >
-          <ExternalLink size={14} aria-hidden="true" />
+          <ExternalLink size={15} strokeWidth={1.75} aria-hidden="true" />
         </a>
       </div>
     </div>
@@ -146,7 +160,7 @@ export function Overview() {
 
       {(stats?.totalLinks ?? 0) === 0 && (
         <div className="rounded-xl border border-dashed border-slate-700 bg-slate-900/60 px-6 py-10 text-center">
-          <div className="mx-auto mb-4 w-fit rounded-2xl shadow-lg shadow-brand-600/20">
+          <div className="mx-auto mb-4 w-fit rounded-2xl">
             <BrandMark size="md" />
           </div>
           <h2 className="text-lg font-semibold text-slate-100">{t('overviewEmptyTitle')}</h2>
@@ -165,25 +179,26 @@ export function Overview() {
         </div>
       )}
 
-      {/* Stats — Operator Indigo wells only (One Voice); status hues stay on badges/data. */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      {/* Stats — compact 2+1 grid on mobile so links remain visible above the fold. */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
         <StatCard
           label={t('totalLinks')}
           value={stats?.totalLinks ?? 0}
-          icon={<Link2 size={16} className="text-brand-400" />}
-          color="bg-brand-500/10"
+          icon={<Link2 size={16} strokeWidth={1.75} aria-hidden="true" />}
+          to="/links"
         />
         <StatCard
           label={t('totalClicks')}
           value={stats?.totalClicks ?? 0}
-          icon={<MousePointerClick size={16} className="text-brand-400" />}
-          color="bg-brand-500/10"
+          icon={<MousePointerClick size={16} strokeWidth={1.75} aria-hidden="true" />}
+          to="/analytics"
         />
         <StatCard
           label={t('todayClicks')}
           value={stats?.todayClicks ?? 0}
-          icon={<TrendingUp size={16} className="text-brand-400" />}
-          color="bg-brand-500/10"
+          icon={<TrendingUp size={16} strokeWidth={1.75} aria-hidden="true" />}
+          to="/analytics"
+          className="col-span-2 sm:col-span-1"
         />
       </div>
 

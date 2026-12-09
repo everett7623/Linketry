@@ -15,12 +15,14 @@ export function Metric({
 }) {
   const { locale } = useLocale();
   return (
-    <div className="min-w-0 rounded-xl border border-slate-800 bg-slate-900 p-5">
-      <div className="mb-3 flex items-center justify-between">
-        <span className="text-sm text-slate-400">{label}</span>
-        <div className="rounded-lg bg-brand-500/10 p-2 text-brand-400">{icon}</div>
+    <div className="min-w-0 rounded-xl border border-slate-800 bg-slate-900 p-4 sm:p-5">
+      <div className="mb-2.5 flex items-center justify-between gap-2">
+        <span className="truncate text-sm text-slate-400">{label}</span>
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-500/10 text-brand-400">
+          {icon}
+        </div>
       </div>
-      <div className="text-2xl font-bold text-slate-100">
+      <div className="text-2xl font-bold tracking-tight tabular-nums text-slate-100">
         {typeof value === 'number' ? value.toLocaleString(locale) : value}
       </div>
     </div>
@@ -61,7 +63,7 @@ export function BarList({
                 ) : (
                   <span className="min-w-0 truncate text-slate-400">{item.label}</span>
                 )}
-                <span className="shrink-0 text-slate-500">
+                <span className="shrink-0 tabular-nums text-slate-500">
                   {item.value.toLocaleString(locale)} {displayValueLabel}
                 </span>
               </div>

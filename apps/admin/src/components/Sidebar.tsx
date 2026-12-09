@@ -57,7 +57,7 @@ export function Sidebar({ collapsed = false, mobile = false, onClose, onNavigate
               collapsed && !mobile && 'justify-center'
             )}
           >
-            <div className="shrink-0 rounded-lg shadow-lg shadow-brand-600/20">
+            <div className="shrink-0 rounded-lg">
               <BrandMark size="sm" />
             </div>
             {!collapsed && (
@@ -98,7 +98,7 @@ export function Sidebar({ collapsed = false, mobile = false, onClose, onNavigate
       <nav
         className={clsx(
           'scrollbar-thin flex-1 overflow-y-auto',
-          collapsed ? 'px-2 py-3' : compact ? 'px-2 py-2' : 'px-3 py-3'
+          collapsed ? 'px-2 pt-3 pb-6' : compact ? 'px-2 pt-2 pb-6' : 'px-3 pt-3 pb-6'
         )}
         aria-busy={loadingVisibility}
       >

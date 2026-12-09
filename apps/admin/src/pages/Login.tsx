@@ -64,7 +64,7 @@ export function Login() {
       <div className="w-full max-w-md">
         {/* Logo */}
         <div className="flex flex-col items-center mb-8">
-          <div className="mb-4 rounded-2xl shadow-lg shadow-brand-600/20">
+          <div className="mb-4 rounded-2xl">
             <BrandMark size="lg" decorative={false} />
           </div>
           <h1 className="text-2xl font-bold text-slate-100">Linketry Admin</h1>

@@ -1124,6 +1124,7 @@ export async function getPopularLinksForWarmup(
            expires_at, max_clicks, warning_enabled
     FROM links
     WHERE status = 'active'
+      AND password_hash IS NULL
       AND (expires_at IS NULL OR expires_at > datetime('now'))
       AND (max_clicks IS NULL OR clicks < max_clicks)
       AND clicks > ?

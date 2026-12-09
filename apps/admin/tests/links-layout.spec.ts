@@ -148,12 +148,16 @@ test.describe('narrow screens', () => {
     await expect(page.getByRole('textbox', { name: messages.en.tag })).toBeVisible();
   });
 
-  test('collapsed filters report active filters and a stored table preference still wins', async ({ page }) => {
+  test('URL advanced filters open automatically with an active count and a stored table preference still wins', async ({ page }) => {
     await prepare(page, 'table');
     await page.goto('/links?tag=docs&hasPassword=yes');
 
     await expect(page.locator('main table')).toBeVisible();
     const toggle = page.getByRole('button', { name: messages.en.advancedFilters });
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(toggle).toContainText('2');
+
+    await toggle.click();
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await expect(toggle).toContainText('2');
   });
