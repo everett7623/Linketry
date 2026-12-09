@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@linketry/shared": "*",
-    "hono": "^4.13.14"
+    "hono": "^4.13.24"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20240725.0",
